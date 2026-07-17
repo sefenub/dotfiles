@@ -1,9 +1,7 @@
-# Yay
 alias xclip='xclip -selection clipboard'
 
 alias recent='uvx recent'
 
-# Bash Function To Extract File Archives Of Various Types
 extract () {
      if [ -f $1 ] ; then
          case $1 in
@@ -25,24 +23,7 @@ extract () {
      fi
 }
 
-eval "$(starship init bash)"
-
-alias kb=kubectl
-
 alias install='sudo apt-get install'
 alias remove='sudo apt-get remove'
 
-export PATH="$HOME/.local/bin:$PATH"
-export PATH=/home/ali/.opencode/bin:$PATH
-
-alias config='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-
-
-# # Pulling dotfiles with git
-# cd $HOME
-# git clone --bare https://github.com/sefenub/dotfiles.git .dotfiles
-# alias config='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-# config config --local status.showUntrackedFiles no
-# config checkout
-# # Checkout will fail unless conflicting files are deleted.
-
+alias kb=kubectl
