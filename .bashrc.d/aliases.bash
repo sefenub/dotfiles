@@ -1,6 +1,7 @@
 alias xclip='xclip -selection clipboard'
 
 alias recent='uvx recent'
+alias timg='timg -pk'
 
 extract () {
      if [ -f $1 ] ; then
@@ -23,7 +24,15 @@ extract () {
      fi
 }
 
-alias install='sudo apt-get install'
-alias remove='sudo apt-get remove'
+alias install='sudo dnf install'
+alias remove='sudo dnf remove'
+alias open=xdg-open
 
+alias keepawake='systemd-inhibit --what=sleep:idle:handle-lid-switch --why="keep awake" sleep infinity'
+
+alias tf=terraform
 alias kb=kubectl
+eval "$(starship init bash)"
+eval "$(/home/ali/.local/bin/mise activate bash)"
+
+alias klingle='systemctl --user mask --now gvfs-mtp-volume-monitor.service'

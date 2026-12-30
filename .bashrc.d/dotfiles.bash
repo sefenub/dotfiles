@@ -8,3 +8,7 @@
 
 alias config='git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
+### Miscellaneous configuration
+
+export PAGER='bat --paging=always'
+export MANPAGER='bat --paging=always'

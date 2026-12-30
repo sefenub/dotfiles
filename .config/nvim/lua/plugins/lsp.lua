@@ -32,6 +32,7 @@ return {
           sql = { "sqlfluff" },
           cpp = { 'clang_format' },
           c = { 'clang_format' },
+          lua = { 'stylua' },
           go = { 'goimports', 'gofumpt' },
           javascript = { 'prettier' },
           typescript = { 'prettier' },
@@ -64,31 +65,42 @@ return {
       'WhoIsSethDaniel/mason-tool-installer.nvim'
     },
     config = function()
-      local lspconfig = require('lspconfig')
-      local capabilities = require('cmp_nvim_lsp').default_capabilities()
-
       require('mason').setup()
       require('mason-tool-installer').setup({
-        ensure_installed = { 'goimports', 'gofumpt', 'prettier', 'tflint' }
-      })
-      require('mason-lspconfig').setup({
         ensure_installed = {
-          'lua_ls',
-          'pyright',
-          'ts_ls',
-          'rust_analyzer',
-          'clangd',
-          'gopls',
-          'terraformls'
+          -- LSP servers
+          'lua_ls', 'pyright', 'ts_ls', 'rust_analyzer', 'clangd', 'gopls', 'terraformls',
+          -- Formatters
+          'black', 'stylua', 'clang-format', 'prettier', 'goimports', 'gofumpt',
+          -- Linters
+          'tflint',
+        }
+      })
+      -- mason-lspconfig v2 dropped `handlers` and renamed `automatic_installation`,
+      -- so the old per-server setup() never ran and cmp's capabilities were never
+      -- sent (no auto-import completions). vim.lsp.config('*') is the v2/0.11+ way
+      -- to apply defaults to every server, and mason-lspconfig enables the ones it
+      -- has installed.
+      vim.lsp.config('*', {
+        capabilities = require('cmp_nvim_lsp').default_capabilities(),
+      })
+
+      vim.lsp.config('pyright', {
+        settings = {
+          python = {
+            analysis = {
+              -- Offers `import x` completions for symbols not yet imported; cmp
+              -- applies the import edit when the item is resolved.
+              autoImportCompletions = true,
+              diagnosticMode = 'openFilesOnly',
+              useLibraryCodeForTypes = true,
+            },
+          },
         },
-        automatic_installation = true,
-        handlers = {
-          function(server_name)
-            lspconfig[server_name].setup({
-              capabilities = capabilities,
-            })
-          end,
-        },
+      })
+
+      require('mason-lspconfig').setup({
+        automatic_enable = true,
       })
 
       -- Use regular keymaps in LspAttach
