@@ -1,3 +1,12 @@
+# Package manager: this file loads first, so use `install`/`remove` everywhere else
+if command -v dnf >/dev/null; then
+    alias install='sudo dnf install'
+    alias remove='sudo dnf remove'
+elif command -v apt >/dev/null; then
+    alias install='sudo apt install'
+    alias remove='sudo apt remove'
+fi
+
 alias xclip='xclip -selection clipboard'
 
 alias recent='uvx recent'
@@ -24,15 +33,13 @@ extract () {
      fi
 }
 
-alias install='sudo dnf install'
-alias remove='sudo dnf remove'
 alias open=xdg-open
 
 alias keepawake='systemd-inhibit --what=sleep:idle:handle-lid-switch --why="keep awake" sleep infinity'
 
 alias tf=terraform
 alias kb=kubectl
-eval "$(starship init bash)"
-eval "$(/home/ali/.local/bin/mise activate bash)"
+command -v starship >/dev/null && eval "$(starship init bash)"
+[ -x "$HOME/.local/bin/mise" ] && eval "$("$HOME/.local/bin/mise" activate bash)"
 
 alias klingle='systemctl --user mask --now gvfs-mtp-volume-monitor.service'

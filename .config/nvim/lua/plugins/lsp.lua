@@ -45,7 +45,7 @@ return {
         formatters = {
           sqlfluff = {
             command = "sqlfluff",
-            args = { "format", "--dialect", "oracle", "--disable-progress-bar", "-" },
+            args = { "format", "--disable-progress-bar", "-" },
             stdin = true,
           },
         },
@@ -71,7 +71,7 @@ return {
           -- LSP servers
           'lua_ls', 'pyright', 'ts_ls', 'rust_analyzer', 'clangd', 'gopls', 'terraformls',
           -- Formatters
-          'black', 'stylua', 'clang-format', 'prettier', 'goimports', 'gofumpt',
+          'black', 'stylua', 'clang-format', 'prettier', 'goimports', 'gofumpt', 'sqlfluff',
           -- Linters
           'tflint',
         }
